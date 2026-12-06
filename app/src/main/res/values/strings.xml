@@ -1,0 +1,35 @@
+<resources>
+    <string name="app_name">PulseChat</string>
+    <string name="sign_in_title">Connect in real time</string>
+    <string name="sign_in_subtitle">Fast, expressive 1-on-1 and group messaging with live reactions and active status.</string>
+    <string name="sign_in_with_google">Continue with Google</string>
+    <string name="demo_user_login">Demo User Login</string>
+    <string name="demo_mode_badge">Demo Preview (Local)</string>
+    <string name="signing_in">Signing in…</string>
+    <string name="tab_chats">Chats</string>
+    <string name="tab_people">People</string>
+    <string name="tab_profile">Profile</string>
+    <string name="search_chats_hint">Search conversations</string>
+    <string name="search_people_hint">Search people on PulseChat</string>
+    <string name="active_now">Active Now</string>
+    <string name="new_chat">New Chat</string>
+    <string name="new_group_chat">Create Group</string>
+    <string name="empty_chats_title">No conversations yet</string>
+    <string name="empty_chats_subtitle">Start a 1-on-1 message or create a group chat with people on PulseChat.</string>
+    <string name="start_first_chat">Start a Conversation</string>
+    <string name="empty_people_title">No discoverable people yet</string>
+    <string name="empty_people_subtitle">When other people sign in with Google and enable discovery, they will appear here.</string>
+    <string name="message_input_hint">Message…</string>
+    <string name="send_message">Send message</string>
+    <string name="send_wave">Send wave</string>
+    <string name="replying_to">Replying to %1$s</string>
+    <string name="cancel_reply">Cancel reply</string>
+    <string name="active_status">Active</string>
+    <string name="offline_status">Offline</string>
+    <string name="group_members_count">%1$d members</string>
+    <string name="sign_out">Sign out</string>
+    <string name="retry">Retry</string>
+    <string name="save_profile">Save Changes</string>
+    <string name="profile_saved">Profile updated</string>
+    <string name="select_chat_prompt">Select a conversation to start messaging</string>
+</resources>

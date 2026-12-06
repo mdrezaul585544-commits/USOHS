@@ -1,0 +1,118 @@
+{
+  "entities": {
+    "UserPrivateProfile": {
+      "title": "UserPrivateProfile",
+      "description": "Owner-only user settings and private account info.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "email": { "type": "string", "description": "Optional owner email address (private PII)." },
+        "readReceiptsEnabled": { "type": "boolean", "description": "Whether read receipts are enabled." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when created." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when last updated." }
+      },
+      "required": ["uid", "readReceiptsEnabled", "createdAt", "updatedAt"]
+    },
+    "UserDirectoryEntry": {
+      "title": "UserDirectoryEntry",
+      "description": "Public zero-PII messenger directory entry for discovering people and active status.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID of the user." },
+        "displayName": { "type": "string", "description": "Public display name shown in chats." },
+        "bio": { "type": "string", "description": "Short status bio." },
+        "photoUrl": { "type": "string", "description": "Optional public avatar URL." },
+        "online": { "type": "boolean", "description": "Active status indicator." },
+        "discoverable": { "type": "boolean", "description": "Whether the user appears in the People directory." },
+        "lastActiveAt": { "type": "string", "format": "date-time", "description": "Server timestamp of last activity." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when created." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when updated." }
+      },
+      "required": ["uid", "displayName", "bio", "online", "discoverable", "lastActiveAt", "createdAt", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Direct message or group conversation thread between participants.",
+      "type": "object",
+      "properties": {
+        "participantUids": { "type": "array", "description": "List of participant UIDs (2..20)." },
+        "participantNames": { "type": "object", "description": "Denormalized map of UID to display name." },
+        "participantPhotos": { "type": "object", "description": "Denormalized map of UID to photo URL." },
+        "groupChat": { "type": "boolean", "description": "True if this is a group conversation." },
+        "title": { "type": "string", "description": "Group chat title or empty for 1-on-1 DMs." },
+        "lastMessageText": { "type": "string", "description": "Preview text of the latest message." },
+        "lastMessageSenderId": { "type": "string", "description": "UID of the latest message sender." },
+        "lastMessageSenderName": { "type": "string", "description": "Display name of the latest message sender." },
+        "lastMessageAt": { "type": "string", "format": "date-time", "description": "Server timestamp of the latest message." },
+        "unreadBy": { "type": "array", "description": "UIDs that have unread messages in this thread." },
+        "createdBy": { "type": "string", "description": "UID of the conversation creator." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when created." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when updated." }
+      },
+      "required": [
+        "participantUids",
+        "participantNames",
+        "participantPhotos",
+        "groupChat",
+        "title",
+        "lastMessageText",
+        "lastMessageSenderId",
+        "lastMessageSenderName",
+        "lastMessageAt",
+        "unreadBy",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Single message inside a conversation subcollection with denormalized participantUids.",
+      "type": "object",
+      "properties": {
+        "conversationId": { "type": "string", "description": "Parent conversation ID." },
+        "senderId": { "type": "string", "description": "UID of the message author." },
+        "senderName": { "type": "string", "description": "Display name of the message author." },
+        "senderPhotoUrl": { "type": "string", "description": "Optional avatar URL of the message author." },
+        "text": { "type": "string", "description": "Message body text or sticker/wave text." },
+        "messageType": { "type": "string", "enum": ["TEXT", "WAVE", "STICKER"], "description": "Type of chat message." },
+        "replyToMessageId": { "type": "string", "description": "Optional ID of quoted message." },
+        "replyToSenderName": { "type": "string", "description": "Optional sender name of quoted message." },
+        "replyToText": { "type": "string", "description": "Optional preview text of quoted message." },
+        "reactions": { "type": "object", "description": "Map of participant UID to emoji reaction." },
+        "participantUids": { "type": "array", "description": "Denormalized participant UIDs from parent conversation." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when sent." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when updated." }
+      },
+      "required": [
+        "conversationId",
+        "senderId",
+        "senderName",
+        "text",
+        "messageType",
+        "reactions",
+        "participantUids",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPrivateProfile" },
+      "description": "Owner-only user settings and private profile data."
+    },
+    "/user_directory/{userId}": {
+      "schema": { "$ref": "#/entities/UserDirectoryEntry" },
+      "description": "Public zero-PII user directory for finding contacts and active presence."
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Direct and group messaging threads scoped to participantUids."
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages within a conversation thread with denormalized participantUids."
+    }
+  }
+}

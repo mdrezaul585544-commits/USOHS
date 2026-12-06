@@ -1,0 +1,6 @@
+{
+  "name": "PulseChat",
+  "description": "A real-time messaging app for instant 1-on-1 and group conversations with live reactions and active status.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
